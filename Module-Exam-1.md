@@ -1,1 +1,1 @@
-Welcome to the COMP2000 wiki!
+# GIT Command Cheat Sheet
