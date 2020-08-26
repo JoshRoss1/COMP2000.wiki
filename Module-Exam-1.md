@@ -66,3 +66,11 @@ The following properties are inherited by subclasses:
 
 **Types and Classes**
 * A class defines a type.  All the objects we create from that class are then members of that type.63
+
+
+
+
+Exam Notes:
+Git Stash
+Overriding
+How Java assigns a default value to instance variables
