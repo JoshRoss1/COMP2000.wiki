@@ -4,6 +4,7 @@
 ## Disadvantages
 ## Thread Lifecycle
 ## Thread Safety
+# State Consistency
 # Synchronisation
 # Atomicity
 # Volatile Variables
@@ -16,11 +17,15 @@ Example:
  CountDownLatch latch = new CountDownLatch(100); 
  
  for(int i = 0; i < 100; i++){
-    `new Thread(() -> {
+    new Thread(() -> {
+        System.out.println("Hello World");
         stopper.CountDown();
     }).start();
  }
 
  latch.await();
+ System.out.println("Program has Finished");
+
 ```
-The `await()` method causes the current thread to wait until the CountDownLatch has reached zero via invoking the `CountDown()` method unless the thread has been interrupted, throwing InterruptedException.
+In this example 100 threads are created and each print out the string "Hello World" when started. After the thread prints out the string, the latch is decremented by 1. This means that each time a thread has finished running the latch is decremented, signalling the end of the thread. The `await()` method causes the current thread to wait until the latch has reached zero unless the thread has been interrupted, throwing InterruptedException. Once the latch reaches 0, the waiting thread is woken up and continues execution until termination.
+# Fork-Joint Design Pattern (Concurrency)
