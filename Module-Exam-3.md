@@ -14,7 +14,7 @@
 * If two threads cooperate closely, it is difficult to debug them in isolation of one another.
 * Bugs in threaded code can be hard to reproduce and diagnose
 ### Thread Lifecycle
-![](Thread Lifecycle.png)
+
 ### Thread Safety
 
 # State Consistency
