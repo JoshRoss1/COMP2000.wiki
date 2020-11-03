@@ -13,20 +13,33 @@
 * Cooperation between threads often becomes complicated, introducing issues of thread safety.
 * If two threads cooperate closely, it is difficult to debug them in isolation of one another.
 * Bugs in threaded code can be hard to reproduce and diagnose
-### Thread Lifecycle
-
 ### Thread Safety
-
+A class is thread safe if it behave correctly when accessed from multiple threads, regardless of the scheduling or interleaving of those threads by the runtime, and with no extra synchronisation on the part of calling code.
 # State Consistency
 The consistency of an object is critical in the objects ability to function. This consistency is determined via consistency conditions with the object becoming fully consistent whenever these consistency conditions are met. With reference to multi-threading, the consistency of an object can be manipulated and have the object set to an inconsistent state. This happens when a method within an object is being executed by one thread, while a separate method within the same object is half way through being executed by a completely different thread. This causes inconsistency as the first object as executing 'old' code before the second thread has a chance to update the code being executed by the first thread.
 # Synchronisation Design Pattern (Concurrency)
-
+*** See Locks
 # Atomicity Design Pattern (Concurrency)
-
+Atomicity refers to operations that execute instantly within a thread from another threads perspective. Atomic operations cannot be interupted and another thread cannot access the state it is manipulating halfway through the operation. \
+Examples:\
+A. Assigning the value 23.6 to a variable with type signature volatile double d.\
+B. Decrementing a variable of type int.\
+C. Assigning an object to a variable of with type signature Object obj.\
+D. Executing the method getAndUpdate(LongUnaryOperator op) on an object of type AtomicLong.\
+E. Assigning a the value 0 to a variable with type signature long d.\
+\
+A. Atomic because d is marked as volatile and writing any primitive value into a volatile variable is guaranteed by the JVM to be atomic.\
+B. Non-atomic because the process of decrementing any variable is actually made up of three separate operations, read - add 1 - write, and it can be 
+   interrupted between any pair of those operations.\
+C. Atomic because reading or writing any reference variable is guaranteed to be atomic.\
+D. Atomic because this call is guaranteed to be implemented atomically by the contract of the AtomicLong class.\
+E. Non-atomic because the reading or writing of 64-bit primitive values is not guaranteed to be atomic.
 # Volatile Variables
-
+*** See Cache Image
+* Value seen by a thread is always re-read from memory
+* Value written by thread is always flushed through to main memory before instruction is complete
+* Extra guaruntees about instruction re-ordering.
 # Countdown Latch
-
 Example:
 `CountDownLatch stopper = new CountDownLatch(100);`\
 Countdown Latches are a concurrency primitive provided by the JAva library (java.util.concurrent.CountDownLatch). It is a versatile tool that can be used for thread synchronization. It can be used as a simple gate that can make a thread wait until a certain number of threads have been completed. For example, a latch initialised to 100 can be used to make a thread wait until 100 threads have finished.
