@@ -2,11 +2,19 @@
 ### How to Write Threads
 
 ### Advantages
-
+* Good for reactive and real time systems
+* Used to make applications that are responsive to user input
+* Allow servers to handle multiple clients at the same time
+* Take advantage or multiple cores in a cpu
+* Supports more effective decoupling between objects
 ### Disadvantages
-
+* Multiply threaded code that becomes far more complex to write, debug and understand over single threaded code
+* Threads execute independantly and their order of execution is non-deterministic. (There is no order)
+* Cooperation between threads often becomes complicated, introducing issues of thread safety.
+* If two threads cooperate closely, it is difficult to debug them in isolation of one another.
+* Bugs in threaded code can be hard to reproduce and diagnose
 ### Thread Lifecycle
-
+![](Thread Lifecycle.png)
 ### Thread Safety
 
 # State Consistency
