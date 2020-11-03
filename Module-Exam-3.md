@@ -1,14 +1,24 @@
 # Threads
 ### How to Write Threads
+
 ### Advantages
+
 ### Disadvantages
+
 ### Thread Lifecycle
+
 ### Thread Safety
+
 # State Consistency
+The consistency of an object is critical in the objects ability to function. This consistency is determined via consistency conditions with the object becoming fully consistent whenever these consistency conditions are met. With reference to multi-threading, the consistency of an object can be manipulated and have the object set to an inconsistent state. This happens when a method within an object is being executed by one thread, while a separate method within the same object is half way through being executed by a completely different thread. This causes inconsistency as the first object as executing 'old' code before the second thread has a chance to update the code being executed by the first thread.
 # Synchronisation Design Pattern (Concurrency)
+
 # Atomicity Design Pattern (Concurrency)
+
 # Volatile Variables
+
 # Countdown Latch
+
 Example:
 `CountDownLatch stopper = new CountDownLatch(100);`\
 Countdown Latches are a concurrency primitive provided by the JAva library (java.util.concurrent.CountDownLatch). It is a versatile tool that can be used for thread synchronization. It can be used as a simple gate that can make a thread wait until a certain number of threads have been completed. For example, a latch initialised to 100 can be used to make a thread wait until 100 threads have finished.
