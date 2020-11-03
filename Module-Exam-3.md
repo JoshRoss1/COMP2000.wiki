@@ -30,7 +30,7 @@ Example:
 In this example 100 threads are created and each print out the string "Hello World" when started. After the thread prints out the string, the latch is decremented by 1. This means that each time a thread has finished running the latch is decremented, signalling the end of the thread. The `await()` method causes the current thread to wait until the latch has reached zero unless the thread has been interrupted, throwing InterruptedException. Once the latch reaches 0, the waiting thread is woken up and continues execution until termination. The above example is a form of a **fork-join** pattern.
 # Thread Pools
 ### Fixed Thread Pool
-***Number of Threads Depends on Hardware
+A Fixed Thread Pool can be used to restrict the amount of resources used by a program to execute particular tasks. The thread pool creates a fixed amount of threads (E.g. `ThreadPoolExecutor executor = (ThreadPoolExecutor) Executors.newFixedThreadPool(5);`) and queues forecoming tasks to be executed by the created threads. This approach is beneficial as programmers are able to specify the amount of threads that are to be used in the pool based on their hardware specifications.\
 Example:
 ```
 1.        ThreadPoolExecutor executor = (ThreadPoolExecutor) Executors.newFixedThreadPool(5);
@@ -58,6 +58,22 @@ Example:
     }
 }
 ```
-This example demonstrates the use of a Fixed Thread Pool. On line 1 a ThreadPoolExecutor creates a pre-existing pool of threads (in this case 5) fixing the amount of resources that are to be used by the program, rather than using an arbitrary amount of resources. Line 2 creates a new CountDownLatch as a starter for all threads to execute. Within the for loop, a set number of 'tasks' are created (10) and are placed in a queue, waiting to be executed by one of the 5 threads that were specified before hand. On line 9, executor.execute is passed a lamba expression contatning all the instructions for the thread to execute. Once the execution has completed, the thread is free to accept another task and begin executing that new task. For example, the first 5 tasks will automatically be taken since the 5 threads are not occupied, then once a thread has completed execution (i.e. reached line 14) it is then able to take the next task from the queue and start executing it.
+This example demonstrates the use of a Fixed Thread Pool. On line 1 a ThreadPoolExecutor creates a pre-existing pool of threads (in this case 5) fixing the amount of resources that are to be used by the program, rather than using an arbitrary amount of resources. Line 2 creates a new CountDownLatch as a starter for all threads to execute. Within the for loop, a set number of 'tasks' are created (10) and are placed in a queue, waiting to be executed by one of the 5 threads that were specified before hand. On line 9, executor.execute is passed a lamba expression contatning all the instructions for the thread to execute. Once the execution has completed, the thread is free to accept another task and begin executing that new task. For example, the first 5 tasks will automatically be taken since the 5 threads are not occupied, then once a thread has completed execution (i.e. reached line 14) it is then able to take the next task from the queue and start executing it. Finally, `executor.shutDown()` frees all threads.
 ### Scheduled Thread Pool
 ### Fork Join Pool
+The fork join pattern can be thought of as a reverse tree. The aim of this pattern is to create a multitude of threads that each complete independant tasks and then have those threads reassemble their data to produce a final solution (You can think of the leaves as the forks and the trunk as the final solution). Java provides us with another thread pool known as the ForkJoinPool that is designed for solving fork join problems. 
+# Locks
+### Reentrant Lock
+Reentrant locks are the default primitive lock for Java. It allows for recursive calls within methods as the program can access that method from inside itself. For example:
+```
+public synchronized void hello(String h){
+    System.out.println(h);
+    hello(h); //Recursive Call
+}
+
+public void test(){
+    hello("qwerty");
+}
+```
+In this example, the thread will be able to re-enter the hello function as the lock is a reentrant lock. However if there was a call to the hello function from outside itself such as the call from the function test, the thread executing the function test would not be allowed to access the helo function as it cannot get the lock until the previous thread has released the lock.
+***If a thread can't obtain a lock, it goes into a blocked state.
